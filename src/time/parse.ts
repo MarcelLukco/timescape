@@ -160,14 +160,13 @@ export function parseQuery(input: string, now: number, refZone: string): ParseRe
   let dayOffset: number | null = null;
   let weekday: number | null = null;
   let zone: ZoneRef | null = null;
-  let isNow = false;
   let meaningful = 0;
 
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
     if (FILLER.has(t)) continue;
 
-    if (NOW_WORDS.has(t)) { isNow = true; meaningful++; continue; }
+    if (NOW_WORDS.has(t)) { meaningful++; continue; }
     if (NOON.has(t)) { time = { h: 12, m: 0 }; meaningful++; continue; }
     if (MIDNIGHT.has(t)) { time = { h: 0, m: 0 }; meaningful++; continue; }
 

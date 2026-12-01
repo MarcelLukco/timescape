@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Scrub time across a full-screen time-zone map. Type “4 pm PT” and see it everywhere." />
+    <meta name="theme-color" content="#080a16" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23101634'/><path d='M16 2a14 14 0 0 1 0 28z' fill='%2396cce2'/><circle cx='22' cy='11' r='3' fill='%23ffd47a'/></svg>" />
+    <title>Timescape — the world, in time</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="map-wrap"></div>
+      <div class="brand">time<b>scape</b></div>
+      <div class="command"></div>
+      <aside class="cities"></aside>
+      <div class="dock"></div>
+      <div class="tooltip" role="tooltip"></div>
+      <div class="loading">Drawing the world…</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

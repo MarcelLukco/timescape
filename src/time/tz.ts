@@ -157,3 +157,21 @@ export function zoneCity(zone: string): string {
   const last = zone.split('/').pop() ?? zone;
   return last.replace(/_/g, ' ');
 }
+
+// Offsets change rarely; cache per zone per quarter-hour for render loops.
+const offCache = new Map<string, number>();
+export function cachedOffset(zone: string, at: number): number {
+  const key = zone + '|' + Math.floor(at / 900_000);
+  let v = offCache.get(key);
+  if (v === undefined) {
+    v = offsetMinutes(zone, at);
+    if (offCache.size > 20_000) offCache.clear();
+    offCache.set(key, v);
+  }
+  return v;
+}
+
+/** Local wall-clock as a UTC-based Date (read it with getUTC* methods). */
+export function localDate(zone: string, at: number): Date {
+  return new Date(at + cachedOffset(zone, at) * 60_000);
+}
