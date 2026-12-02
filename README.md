@@ -3,6 +3,8 @@
 **A tactile world clock.** Scrub time across a full-screen time-zone map, type
 “4 pm PT” and see what that means everywhere — before you press Enter.
 
+**[Try it live → marcellukco.github.io/timescape](https://marcellukco.github.io/timescape/)**
+
 ![timescape — June 22, 16:00 in Bratislava](docs/screenshot.png)
 
 ## What makes it different
@@ -67,7 +69,7 @@ Then open the URL Vite prints. Other scripts:
 
 ```bash
 npm test         # parser, time-zone math and sun position tests (Vitest)
-npm run build    # static build into dist/ — host it anywhere
+npm run build    # static build into dist/ — host it anywhere (main deploys to GitHub Pages)
 npm run zones    # re-download and re-simplify the time-zone polygons
 ```
 
